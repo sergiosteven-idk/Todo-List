@@ -1,0 +1,29 @@
+<h2><%= task ? "Editar Tarea" : "Nueva Tarea" %></h2>
+
+<form method="POST" action="<%= task ? '/tasks/edit/' + task._id : '/tasks/new' %>">
+  <div class="mb-3">
+    <label>Título</label>
+    <input type="text" name="title" class="form-control" value="<%= task ? task.title : '' %>" required>
+  </div>
+  <div class="mb-3">
+    <label>Descripción</label>
+    <textarea name="description" class="form-control"><%= task ? task.description : '' %></textarea>
+  </div>
+  <div class="mb-3">
+    <label>Prioridad</label>
+    <select name="priority" class="form-control">
+      <option value="baja" <%= task && task.priority === "baja" ? "selected" : "" %>>Baja</option>
+      <option value="media" <%= task && task.priority === "media" ? "selected" : "" %>>Media</option>
+      <option value="alta" <%= task && task.priority === "alta" ? "selected" : "" %>>Alta</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label>Estado</label>
+    <select name="status" class="form-control">
+      <option value="pendiente" <%= task && task.status === "pendiente" ? "selected" : "" %>>Pendiente</option>
+      <option value="en progreso" <%= task && task.status === "en progreso" ? "selected" : "" %>>En Progreso</option>
+      <option value="completada" <%= task && task.status === "completada" ? "selected" : "" %>>Completada</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary">Guardar</button>
+</form>

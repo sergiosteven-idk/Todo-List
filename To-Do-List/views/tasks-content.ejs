@@ -1,0 +1,55 @@
+<h2>Mis Tareas</h2>
+
+<form method="GET" action="/tasks" class="row g-3 mb-4">
+  <div class="col-md-4">
+    <label>Filtrar por Estado</label>
+    <select name="status" class="form-control">
+      <option value="">Todos</option>
+      <option value="pendiente">Pendiente</option>
+      <option value="en progreso">En Progreso</option>
+      <option value="completada">Completada</option>
+    </select>
+  </div>
+  <div class="col-md-4">
+    <label>Filtrar por Prioridad</label>
+    <select name="priority" class="form-control">
+      <option value="">Todas</option>
+      <option value="baja">Baja</option>
+      <option value="media">Media</option>
+      <option value="alta">Alta</option>
+    </select>
+  </div>
+  <div class="col-md-4 d-flex align-items-end">
+    <button type="submit" class="btn btn-info">Filtrar</button>
+  </div>
+</form>
+
+<a href="/tasks/new" class="btn btn-success mb-3">Nueva Tarea</a>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Título</th>
+      <th>Descripción</th>
+      <th>Prioridad</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% tasks.forEach(task => { %>
+      <tr>
+        <td><%= task.title %></td>
+        <td><%= task.description %></td>
+        <td><%= task.priority %></td>
+        <td><%= task.status %></td>
+        <td>
+          <a href="/tasks/edit/<%= task.id %>" class="btn btn-warning btn-sm">Editar</a>
+          <form action="/tasks/delete/<%= task.id %>" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
