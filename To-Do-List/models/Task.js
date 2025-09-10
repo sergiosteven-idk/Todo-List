@@ -16,7 +16,6 @@ const TaskSchema = new mongoose.Schema({
   user: { type: mongoose.Schema.Types.ObjectId, ref: "User" }
 }, { timestamps: true });
 
-// ✅ Esto garantiza que Mongoose devuelva un "id" además de "_id"
 TaskSchema.set("toJSON", {
   virtuals: true,
   versionKey: false,
